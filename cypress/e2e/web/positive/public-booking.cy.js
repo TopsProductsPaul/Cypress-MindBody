@@ -57,6 +57,16 @@ describe('Public booking site', { tags: ['@smoke'] }, () => {
     });
   });
 
+  it('shows the quick-options cards and both navigate to a real destination', () => {
+    cy.visitWeb('/');
+    cy.get('[data-cy="home-quick-options"]').should('be.visible');
+
+    cy.get('[data-cy="home-option-browse"]').should('contain.text', 'Browse & book a class');
+    cy.get('[data-cy="home-option-manage"]').click();
+    cy.location('pathname').should('eq', '/my-bookings');
+    cy.get('[data-cy="my-bookings-email-input"]').should('be.visible');
+  });
+
   it('lists an upcoming session and shows remaining spots', () => {
     const startsAt = '2031-02-01T09:00:00.000Z';
 
