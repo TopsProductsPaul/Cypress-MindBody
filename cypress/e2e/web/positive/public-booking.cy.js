@@ -57,6 +57,18 @@ describe('Public booking site', { tags: ['@smoke'] }, () => {
     });
   });
 
+  it('shows seeded instructor and location on classes and in the instructor directory', () => {
+    cy.visitWeb('/');
+    cy.get('[data-cy="public-session-instructor"]').should('exist');
+    cy.get('[data-cy="public-session-location"]').should('contain.text', 'Minbody');
+
+    cy.get('[data-cy="nav-instructors"]').click();
+    cy.location('pathname').should('eq', '/instructors');
+    cy.get('[data-cy="instructors-list"]').should('contain.text', 'Jamie Instructor');
+    cy.get('[data-cy="instructors-list"]').should('contain.text', 'Riley Park');
+    cy.get('[data-cy="instructor-bio"]').should('exist');
+  });
+
   it('shows the quick-options cards and both navigate to a real destination', () => {
     cy.visitWeb('/');
     cy.get('[data-cy="home-quick-options"]').should('be.visible');
